@@ -1,0 +1,112 @@
+import React from "react";
+import { motion } from "framer-motion";
+import "bootstrap/dist/css/bootstrap.min.css";
+
+export default function BaseballScoring() {
+  const players = [
+    { name: "A. Jackson", num: "#51", style: { top: "10%", left: "45%" } },
+    { name: "D. Baxter", num: "#44", style: { top: "30%", left: "15%" } },
+    { name: "B. Hernandez", num: "", style: { top: "30%", left: "70%" } },
+    { name: "T. Smith", num: "#2", style: { top: "40%", left: "35%" } },
+    { name: "C. Yang", num: "#10", style: { top: "40%", left: "55%" } },
+    { name: "R. Howton", num: "#34", style: { top: "60%", left: "45%" } },
+    { name: "T. Moore", num: "#7", style: { bottom: "10%", left: "45%" } },
+    { name: "J. Roberts", num: "#20", style: { top: "55%", left: "5%" } },
+    { name: "D. Thompson", num: "", style: { top: "55%", right: "5%" } },
+    { name: "Reynolds", num: "#2", style: { bottom: "5%", left: "20%" } },
+  ];
+
+  return (
+    <div className="container py-3">
+
+      {/* Scoreboard */}
+      <motion.div
+        className="row text-center bg-dark text-white py-2 rounded"
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+      >
+        <div className="col-4">Lions <span className="fw-bold">0</span></div>
+        <div className="col-4">1st | B:0 S:0 O:0</div>
+        <div className="col-4">Tigers <span className="fw-bold">0</span></div>
+      </motion.div>
+
+      {/* Batter & Pitcher Info */}
+      <div className="row text-center mt-3">
+        <motion.div
+          className="col-6 bg-primary text-white py-2 rounded"
+          initial={{ x: -50, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+        >
+          <div>At Bat</div>
+          <div>#25 Underwood</div>
+          <div className="small">Batting 2 of 9</div>
+        </motion.div>
+        <motion.div
+          className="col-6 bg-info text-white py-2 rounded"
+          initial={{ x: 50, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+        >
+          <div>Pitching</div>
+          <div>#34 Howton</div>
+          <div className="small">5 Pitches</div>
+        </motion.div>
+      </div>
+
+      {/* Field */}
+      <div className="position-relative mt-4 border rounded"
+        style={{ background: "url('https://upload.wikimedia.org/wikipedia/commons/6/6e/Baseball_diamond.png') no-repeat center", backgroundSize: "contain", height: "400px" }}
+      >
+        {players.map((p, i) => (
+          <motion.div
+            key={i}
+            className="position-absolute text-white fw-bold bg-dark bg-opacity-50 rounded px-2"
+            style={p.style}
+            initial={{ scale: 0 }}
+            animate={{ scale: 1 }}
+            transition={{ delay: i * 0.2 }}
+          >
+            {p.name} <br /> {p.num}
+          </motion.div>
+        ))}
+      </div>
+
+      {/* Pitch Buttons */}
+      <motion.div
+        className="text-center mt-4"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+      >
+        {["Ball", "Called Strike", "Swing & Miss", "Foul Ball", "Ball in Play"].map((btn, idx) => (
+          <motion.button
+            key={btn}
+            className={`btn m-2 ${
+              idx === 0 ? "btn-secondary" :
+              idx === 1 ? "btn-warning" :
+              idx === 2 ? "btn-danger" :
+              idx === 3 ? "btn-info" : "btn-success"
+            }`}
+            whileTap={{ scale: 0.9 }}
+            whileHover={{ scale: 1.1 }}
+          >
+            {btn}
+          </motion.button>
+        ))}
+      </motion.div>
+
+      {/* Bottom Nav */}
+      <div className="d-flex justify-content-around mt-4 border-top pt-3">
+        {["Score", "My Team", "Opponent", "Plays", "Stats"].map(nav => (
+          <motion.a
+            key={nav}
+            href="#"
+            className="text-decoration-none text-dark"
+            whileHover={{ scale: 1.2, color: "#0d6efd" }}
+          >
+            {nav}
+          </motion.a>
+        ))}
+      </div>
+
+    </div>
+  );
+}

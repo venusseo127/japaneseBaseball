@@ -1,0 +1,329 @@
+Baseball Scoring Rules (App Perspective)
+1. Runs
+
+A run is scored when a player safely reaches home plate after touching 1st, 2nd, and 3rd base in order.
+
+The app records runs automatically when the batter/runner advances around the bases.
+
+2. Hits (H)
+
+A hit is when a batter reaches at least 1st base safely on a fair ball without an error or fielder’s choice.
+
+Types of hits:
+
+Single (1B) → batter reaches 1st
+
+Double (2B) → batter reaches 2nd
+
+Triple (3B) → batter reaches 3rd
+
+Home Run (HR) → batter circles all bases and scores
+
+3. Outs
+
+Each half-inning ends after 3 outs.
+
+Outs can be recorded in the app via:
+
+Strikeout (K)
+
+Ground out
+
+Fly out
+
+Tag out
+
+Force out
+
+Double play / Triple play
+
+4. Errors (E)
+
+An error occurs when a fielder misplays a ball, allowing a batter/runner to advance or reach base who otherwise wouldn’t have.
+
+Errors don’t count as hits but may allow runs to score (unearned runs).
+
+5. Walks & Hit by Pitch
+
+Walk (BB) → batter goes to 1st on 4 balls.
+
+Hit by Pitch (HBP) → batter awarded 1st after being hit.
+
+These don’t count as hits, but the batter gets on base (OBP stat).
+
+6. Pitching Stats
+
+The app also tracks pitching performance:
+
+Earned Run (ER) – runs scored that are the pitcher’s responsibility.
+
+Strikeouts (K) – batters retired via strikes.
+
+Walks (BB) – given up by pitcher.
+
+ERA (Earned Run Average) – calculated by formula:
+
+𝐸
+𝑅
+𝐴
+=
+Earned Runs
+×
+9
+Innings Pitched
+ERA=
+Innings Pitched
+Earned Runs×9
+	​
+
+7. Batting Stats
+
+Automatically calculated by the app:
+
+Batting Average (AVG) = Hits ÷ At-bats
+
+On-Base Percentage (OBP) = (Hits + Walks + HBP) ÷ (At-bats + Walks + HBP + Sac Flies)
+
+Slugging % (SLG) = Total bases ÷ At-bats
+
+OPS = OBP + SLG
+
+8. Team Scoreboard
+
+The scoreboard updates per inning:
+
+Runs scored by each team in each inning.
+
+Running totals of Runs (R), Hits (H), Errors (E).
+
+📱 How GameChanger-Style Apps Handle It
+
+Tap-based scoring UI → scorer selects “ball in play → type of hit/out → base advancements.”
+
+Automatic Stat Tracking → calculates batting, pitching, and fielding stats in real-time.
+
+Live Game Feed → shows inning-by-inning progress for fans/parents.
+
+Postgame Reports → box scores, player highlights, team summaries.
+
+Baseball Scoring Dataset for GameChanger-Style App
+1. Ball/Pitch Actions
+
+These are the atomic events that drive gameplay:
+
+Pitch Outcomes
+
+Strike (Called, Swinging, Foul, Bunt foul, Foul tip)
+
+Ball
+
+Hit By Pitch (HBP)
+
+Wild Pitch (WP)
+
+Passed Ball (PB)
+
+Balk
+
+Pickoff Attempt / Pickoff Out
+
+Catcher’s Interference
+
+Intentional Walk
+
+Batted Ball Outcomes
+
+Hit
+
+Single (1B)
+
+Double (2B)
+
+Triple (3B)
+
+Home Run (HR)
+
+Out
+
+Ground Out (to position, e.g., 6-3)
+
+Fly Out (F7, F8, F9)
+
+Line Out
+
+Strikeout (K)
+
+Pop Out
+
+Double Play (DP)
+
+Triple Play
+
+Reached Base
+
+Walk (BB)
+
+Fielder’s Choice (FC)
+
+Error (E + position number)
+
+Dropped Third Strike (D3K)
+
+Runner Actions
+
+Stolen Base (SB)
+
+Caught Stealing (CS)
+
+Pickoff
+
+Advancement on Wild Pitch/Passed Ball
+
+Tagging Up
+
+Scoring Run
+
+2. Batting Stats
+Standard Batting
+
+At-bats (AB)
+
+Hits (H)
+
+Singles (1B), Doubles (2B), Triples (3B), HR
+
+Runs (R)
+
+Runs Batted In (RBI)
+
+Walks (BB)
+
+Strikeouts (K)
+
+Hit By Pitch (HBP)
+
+Stolen Bases (SB), Caught Stealing (CS)
+
+Sacrifice Hits (SH), Sacrifice Flies (SF)
+
+Ground Into Double Play (GIDP)
+
+Advanced Batting
+
+Batting Average (AVG) = H ÷ AB
+
+On-Base Percentage (OBP) = (H + BB + HBP) ÷ (AB + BB + HBP + SF)
+
+Slugging % (SLG) = Total Bases ÷ AB
+
+On-base Plus Slugging (OPS) = OBP + SLG
+
+Isolated Power (ISO) = SLG - AVG
+
+Batting Average on Balls In Play (BABIP) = (H - HR) ÷ (AB - K - HR + SF)
+
+Weighted On-Base Average (wOBA)
+
+Runs Created (RC)
+
+Win Probability Added (WPA)
+
+3. Pitching Stats
+Standard Pitching
+
+Innings Pitched (IP)
+
+Batters Faced (BF)
+
+Pitches Thrown (total, strikes, balls)
+
+Hits Allowed (H)
+
+Runs Allowed (R)
+
+Earned Runs (ER)
+
+Walks Allowed (BB)
+
+Strikeouts (K)
+
+Home Runs Allowed (HR)
+
+Hit Batters (HBP)
+
+Wild Pitches (WP)
+
+Balks
+
+Advanced Pitching
+
+ERA = (ER × 9) ÷ IP
+
+WHIP = (BB + H) ÷ IP
+
+Strikeout-to-Walk Ratio (K/BB)
+
+Strikeouts per 9 (K/9) = (K × 9) ÷ IP
+
+Walks per 9 (BB/9)
+
+Fielding Independent Pitching (FIP)
+
+Opponent Batting Average (OBA)
+
+Pitch Count Efficiency = Strikes ÷ Total Pitches
+
+Ground Ball % / Fly Ball %
+
+4. Fielding Stats
+Standard Fielding
+
+Putouts (PO)
+
+Assists (A)
+
+Errors (E)
+
+Double Plays (DP)
+
+Triple Plays (TP)
+
+Fielding % = (PO + A) ÷ (PO + A + E)
+
+Advanced Fielding
+
+Range Factor (RF) = (PO + A) ÷ Innings
+
+Defensive Runs Saved (DRS)
+
+Ultimate Zone Rating (UZR)
+
+Outs Above Average (OAA)
+
+5. Team-Level Box Score
+
+Runs per inning
+
+Hits (H)
+
+Errors (E)
+
+Left On Base (LOB)
+
+Team Batting AVG, OBP, SLG, OPS
+
+Team ERA, WHIP
+
+6. Workflow for Your App (Game Scoring)
+
+Pitch Input → scorer taps pitch outcome (ball, strike, foul, hit, etc.).
+
+Batted Ball → select type of hit or out, assign fielders.
+
+Base Runners → assign advancements, stolen bases, or outs.
+
+Auto Stats Engine → update batting, pitching, and fielding stats instantly.
+
+Live Feed + Box Score → generates scoreboard + stat summaries for fans.
+
+Reports → game recap, player highlights, advanced analytics.

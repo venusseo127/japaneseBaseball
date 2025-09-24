@@ -1,0 +1,261 @@
+Product Requirements Document (PRD)
+
+App: Baseball Game Scoring (GameChanger-style)
+Audience: Coaches, Players, Parents, Fans
+UI Library: shadcn/ui (for consistent UI design)
+Tech Stack: Agnostic (React, Vue, or any; backend can vary)
+
+1. 🎯 Goal
+
+Provide an app that allows users to:
+
+Create/manage teams.
+
+Add players and staff.
+
+Schedule games/events.
+
+Score games pitch-by-pitch.
+
+Automatically generate stats, box scores, and leaderboards.
+
+Allow fans to follow games live.
+
+2. 👥 User Roles
+
+Admin (Coach/Manager): Create team, manage roster, schedule games, score games.
+
+Staff (Assistant/Scorekeeper): Score games, edit stats, assist in roster management.
+
+Player: View own stats, follow games.
+
+Fan: Follow live gamecasts, view results/stats.
+
+3. 📂 Core Modules & Requirements
+A. Team Management
+
+Create New Team
+
+Join Team via Invite Code
+
+Team Fields:
+
+Team Name
+
+Logo (upload optional)
+
+Season (e.g., 2025 Spring)
+
+Age Group / Level (12U, Varsity, etc.)
+
+League / Division (optional)
+
+shadcn Components: Card, Form, Input, Button, Avatar
+
+B. Player Management
+
+Add player manually
+
+Import via CSV/Excel (optional)
+
+Invite via email/SMS
+
+Player Fields:
+
+Name
+
+Jersey #
+
+Position(s)
+
+Bat/Throw (Left, Right, Switch)
+
+DOB (optional)
+
+Contact Info (optional)
+
+shadcn Components: Table, Form, Input, Badge, Dialog
+
+C. Staff Management
+
+Assign roles: Coach, Assistant, Scorekeeper, Fan
+
+Invite by email/code
+
+Permissions per role
+
+shadcn Components: Badge, DropdownMenu, Card, Form
+
+D. Scheduling / Events
+
+Add Event: Game, Practice, Scrimmage
+
+Fields: Opponent, Date/Time, Location, Home/Away, Notes
+
+Enable/disable Live Scoring
+
+shadcn Components: Calendar, Form, Select, Switch, Card
+
+E. Pre-Game Setup
+
+Define batting order
+
+Assign defensive positions
+
+Set starting pitcher/catcher
+
+Configure game settings:
+
+Innings
+
+Mercy Rule
+
+Pitch Count Limit
+
+DH (yes/no)
+
+shadcn Components: DragDrop (lineup ordering), Table, Toggle, Card
+
+F. In-Game Scoring
+
+Pitch-by-pitch entry
+
+Pitch Results: Ball, Strike (swinging/looking), Foul, In Play
+
+Batter Outcomes: Walk, HBP, Strikeout, Hit types (1B, 2B, 3B, HR), Sacrifice, Error
+
+Runner Advances: Steal, Passed Ball, Wild Pitch, Out/Safe
+
+Fielding: Select fielders, record assists/putouts/errors
+
+shadcn Components:
+
+Button groups for pitch results
+
+Popover for fielder selection
+
+Dialog for advanced plays
+
+Progress bar for pitch count
+
+G. Stats & Reports
+
+Batting Stats: AB, H, R, RBI, BB, SO, AVG, OBP, SLG
+Pitching Stats: IP, H, R, ER, BB, SO, ERA, WHIP, Pitch Count
+Fielding Stats: Putouts, Assists, Errors, FPCT
+Team Stats: Runs by inning, Hits, Errors, LOB
+
+Box Score (auto-generated)
+
+Export: CSV, PDF
+
+Season leaderboards
+
+shadcn Components: Table, Tabs, Chart (integration with recharts)
+
+H. Post-Game Flow
+
+Confirm Final Score
+
+Share Box Score (link, PDF, social)
+
+Update season stats & standings
+
+shadcn Components: Dialog, Card, ShareButton
+
+I. Fan Experience
+
+Live Gamecast feed (pitch-by-pitch updates)
+
+Notifications: game start, inning updates, final score
+
+Public team page with roster, stats, and results
+
+shadcn Components: Feed, Toast, NotificationBadge, Tabs
+
+4. 📊 Data Models (Abstract)
+Team
+
+id, name, logo, season, league, division
+
+Player
+
+id, teamId, name, jersey, positions[], batHand, throwHand, stats{}
+
+Staff
+
+id, teamId, name, role, permissions[]
+
+Game
+
+id, teamId, opponent, dateTime, location, homeAway, settings{}
+
+Lineup
+
+gameId, battingOrder[], positions{}
+
+Play (Scoring Event)
+
+gameId, inning, batterId, pitcherId, pitchResult, outcome, runners{}
+
+Stats
+
+Aggregated per player per game and per season
+
+5. 🧭 User Flows
+
+Team Creation Flow
+
+Coach creates team → Add players → Add staff → Ready to schedule.
+
+Game Scheduling Flow
+
+Admin schedules game → Notifies roster → Pre-game setup (lineup, pitcher).
+
+Scoring Flow
+
+Select game → Enter pitch results → Record batter outcome → Update runners → Save play → Auto-update stats & gamecast.
+
+Post-Game Flow
+
+Finalize score → Generate reports → Share stats & box score.
+
+Fan Flow
+
+Join team as viewer → See live game updates → Access season stats & highlights.
+
+6. 🔑 Non-Functional Requirements
+
+Responsive UI: Mobile-first, desktop compatible.
+
+Offline Mode: Allow scoring offline, sync when online.
+
+Data Integrity: Pitch-by-pitch data must not be lost mid-game.
+
+Performance: Must handle real-time scoring with low latency.
+
+Exportability: Box scores and stats must be shareable.
+
+7. 🖥️ UI Guidelines (shadcn/ui)
+
+Use Card for modular sections (Team info, Player profile, Game details).
+
+Use Table for rosters, stats, box scores.
+
+Use Dialog for add/edit flows.
+
+Use Button variants for pitch outcomes (color-coded).
+
+Use Tabs for switching between stats categories.
+
+Use Toast for quick confirmations (e.g., “Player added”, “Pitch saved”).
+
+✅ With this PRD, an AI coding assistant can scaffold:
+
+Data models
+
+Page flows
+
+shadcn/ui-based components
+
+Hooks for scoring logic

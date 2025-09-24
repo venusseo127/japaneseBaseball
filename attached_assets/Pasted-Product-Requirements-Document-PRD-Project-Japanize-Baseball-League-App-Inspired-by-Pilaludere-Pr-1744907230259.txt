@@ -1,0 +1,197 @@
+Product Requirements Document (PRD)
+Project: Japanize Baseball League App
+Inspired by: Pilaludere
+Prepared For: AI Coding Assistant
+1. Overview
+The goal is to develop a comprehensive, cross-platform application tailored to Japanese youth baseball teams. The app will support game management, live updates, statistical tracking, team communication, and fan engagement. It must reflect the cultural nuances, rules, and training philosophies of Japanese baseball.
+
+2. Core Modules and Features
+2.1. Live Video Streaming with Integrated Scoreboard
+Functionality
+Stream live games using mobile devices.
+
+Display a real-time scoreboard overlay.
+
+Allow pause, rewind, and video quality control.
+
+Requirements
+Video Feed: Capture via mobile device (iOS/Android).
+
+Streaming Protocols: RTMP or similar.
+
+Scoreboard Overlay: Real-time sync with scorekeeping inputs.
+
+UI Components:
+
+Use shadcn Card for video overlay container.
+
+Use Badge for inning/score highlights.
+
+Use Progress or Tooltip for pitch count, outs, etc.
+
+2.2. Advanced Scorekeeping Tools
+Functionality
+Input granular game data: runs, hits, errors, pitch types.
+
+Track players’ positions and substitutions.
+
+Requirements
+UI Interaction: Tap-based inputs for rapid data entry.
+
+Customization: Tailor for Japanese league styles, including bunts and small-ball plays.
+
+Data Handling: Structure for real-time updates and storage.
+
+UI Suggestions
+Use Sheet or Drawer from shadcn for fast event input.
+
+Interactive diamond view (e.g., SVG + Popover per base/player).
+
+2.3. Real-Time and Season Stats
+Functionality
+Display live player and team stats.
+
+Generate aggregate seasonal stats.
+
+Allow filtering by player, team, or position.
+
+Requirements
+Stat Engine: Implement Japanese stat formulas (e.g., emphasis on sacrifices, fewer home runs).
+
+Visualization: Charts, sortable tables, graphs.
+
+Export: CSV or JSON for offline analysis.
+
+UI Suggestions
+Use Tabs, Table, and DropdownMenu for stat views.
+
+Use libraries like Recharts for visualization (with fallback to raw tables).
+
+2.4. Automatic Highlight Clips
+Functionality
+Auto-detect highlight moments (e.g., home runs, key plays).
+
+Trim and store clips from live stream.
+
+Allow sharing on social media.
+
+Requirements
+Triggering Logic: Use scorekeeping events as markers.
+
+Editing Engine: Clip and buffer ~10–20 seconds before/after event.
+
+Storage: Save with metadata (player, time, action).
+
+UI Suggestions
+Display in a carousel using Carousel or Card.
+
+Include a Share button with DropdownMenu for platforms.
+
+2.5. Team Management
+Functionality
+Manage rosters, player info, and game schedules.
+
+Enable coach-to-parent/player communication.
+
+Requirements
+Roster CRUD: Add/edit/delete players, assign positions.
+
+Scheduling: Calendar integration.
+
+Messaging: Group messages, push notifications.
+
+UI Suggestions
+Use Form and DatePicker from shadcn.
+
+For messages, use ChatBubble style components or open-source React chat UIs.
+
+2.6. Fan Engagement
+Functionality
+Allow fans to follow teams/players.
+
+Customize notifications for plays, score changes, start/end of games.
+
+Social media integration.
+
+Requirements
+User Accounts: Fan, parent, coach roles.
+
+Event Feeds: Auto-update game moments.
+
+Sharing Tools: Easy clip/stat sharing.
+
+UI Suggestions
+Use Accordion for updates and timelines.
+
+Use Switch + Checkbox for notification settings.
+
+3. Localization and Cultural Considerations
+Scoring Rules
+Allow for tie games after 12 innings.
+
+Use Japanese scoring terminology and methods.
+
+Smaller strike zones and field sizes should be factored into pitch and field views.
+
+Youth-Specific Adjustments
+Rubber ball support.
+
+Emphasis on sacrifice bunts and team stats.
+
+Highlight coaching principles like respect, teamwork.
+
+4. Platform & Technical Specs
+Platform
+Cross-platform mobile (iOS + Android).
+
+Web admin dashboard optional.
+
+Tech Stack
+Frontend: Agnostic; recommend React Native or Expo + React for mobile.
+
+UI Library: shadcn/ui for React components.
+
+Backend: RESTful APIs. Real-time updates via WebSockets or polling.
+
+Database:
+
+Relational (PostgreSQL/MySQL) for structured data.
+
+NoSQL (MongoDB) for video metadata.
+
+Video Handling:
+
+Cloud-based video streaming (e.g., AWS IVS, Mux, or similar).
+
+Video clipping and storage via cloud functions.
+
+5. User Roles & Permissions
+
+Role	Permissions
+Coach	Full access to scorekeeping, roster, messaging
+Player	View stats, receive messages
+Parent	View schedule, messages, and clips
+Fan	Follow teams/players, receive updates
+Admin	Manage all data and user accounts
+6. Monetization
+Freemium Model
+
+Free: Scorekeeping, basic stats, live game feed (no video).
+
+Premium: Archived videos, auto highlights, advanced stats, team branding.
+
+7. Privacy & Compliance
+User consent for data use.
+
+Local data compliance for Japan (e.g., Act on Protection of Personal Information).
+
+Limit child data exposure (especially for youth athletes).
+
+8. Milestones
+Phase 1 – Scorekeeping Module + Roster Management
+
+Phase 2 – Live Stats + Video Streaming Integration
+
+Phase 3 – Fan Engagement + Messaging + Highlights
+
+Phase 4 – Full Localization + Monetization Model
